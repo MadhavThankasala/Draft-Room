@@ -36,10 +36,12 @@ Pick a mode before you run — it shapes how every agent thinks and what it prod
 
 ```bash
 # 1. Clone and enter the project
-cd DraftRoom
+git clone https://github.com/MadhavThankasala/Draft-Room.git
+cd Draft-Room
 
-# 2. Activate the virtual environment
-source venv/bin/activate
+# 2. Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 
 # 3. Install dependencies
 pip install -r requirements.txt
@@ -68,7 +70,7 @@ Draft Room/
 ├── agents/
 │   ├── llm_client.py          # Centralised LLM factory
 │   ├── ideator.py             # Develops the concept
-│   ├── continuitiy_checker.py # Brief alignment check + brief validation
+│   ├── continuity_checker.py # Brief alignment check + brief validation
 │   ├── critic.py              # Honest feedback + accept/revise verdict
 │   ├── formatter.py           # Shapes concept into mode-appropriate artifact
 │   └── image_prompter.py      # Generates visual prompt (reference-image-aware)

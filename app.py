@@ -7,7 +7,7 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage
 from graph.creative_graph import pipeline
 from graph.state import make_initial_state, CREATIVE_MODES
-from agents.continuitiy_checker import validate_brief
+from agents.continuity_checker import validate_brief
 
 load_dotenv()
 
