@@ -164,9 +164,9 @@ def test_critic_preserves_original_brief():
 
 def test_continuity_node_skips_on_iteration_zero():
     """continuity_node must return consistent/empty on iteration 0 without calling the model."""
-    from agents.continuitiy_checker import continuity_node
+    from agents.continuity_checker import continuity_node
 
-    with patch("agents.continuitiy_checker.get_structured_llm") as mock_model_fn:
+    with patch("agents.continuity_checker.get_structured_llm") as mock_model_fn:
         state = make_state(iteration=0)
         result = continuity_node(state)
         mock_model_fn.assert_not_called()
@@ -177,13 +177,13 @@ def test_continuity_node_skips_on_iteration_zero():
 
 def test_continuity_node_writes_to_continuity_feedback_not_feedback():
     """continuity_node must NOT overwrite state['feedback']."""
-    from agents.continuitiy_checker import continuity_node
+    from agents.continuity_checker import continuity_node
 
     mock_result = MagicMock()
     mock_result.status = "consistent"
     mock_result.explanation = "Concept aligns with brief."
 
-    with patch("agents.continuitiy_checker.get_structured_llm") as mock_model_fn:
+    with patch("agents.continuity_checker.get_structured_llm") as mock_model_fn:
         mock_model_fn.return_value.invoke.return_value = mock_result
         state = make_state(iteration=1, feedback="Critic said: add more detail.")
         result = continuity_node(state)
@@ -193,13 +193,13 @@ def test_continuity_node_writes_to_continuity_feedback_not_feedback():
 
 
 def test_continuity_node_sets_status():
-    from agents.continuitiy_checker import continuity_node
+    from agents.continuity_checker import continuity_node
 
     mock_result = MagicMock()
     mock_result.status = "drifted"
     mock_result.explanation = "Concept has moved away from original subject."
 
-    with patch("agents.continuitiy_checker.get_structured_llm") as mock_model_fn:
+    with patch("agents.continuity_checker.get_structured_llm") as mock_model_fn:
         mock_model_fn.return_value.invoke.return_value = mock_result
         state = make_state(iteration=1)
         result = continuity_node(state)

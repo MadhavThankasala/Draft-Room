@@ -1,6 +1,6 @@
 from agents.ideator import return_ideas
 from agents.critic import critic_node
-from agents.continuitiy_checker import continuity_node
+from agents.continuity_checker import continuity_node
 from agents.image_prompter import image_prompter_node
 from agents.formatter import formatter_node
 from graph.state import CreativeState

@@ -12,7 +12,7 @@ load_dotenv()
 
 
 def main():
-    from agents.continuitiy_checker import validate_brief
+    from agents.continuity_checker import validate_brief
     from graph.creative_graph import pipeline_auto
     from graph.state import make_initial_state, CREATIVE_MODES
 
